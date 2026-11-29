@@ -1,0 +1,46 @@
+\documentclass[10pt]{article}
+\usepackage[paperwidth=182mm, paperheight=128mm, top=8mm, left=8mm, right=8mm, bottom=12mm, footskip=6mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{tipa}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{xcolor}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[R]{\scriptsize\color{black!70} \thepage\ / \pageref{LastPage}}
+
+\renewcommand{\arraystretch}{1.25}
+\setlength{\tabcolsep}{4pt}
+
+\newcommand{\wordipa}[2]{\textbf{#1}\newline{\scriptsize\normalfont\textipa{#2}}}
+\newcolumntype{R}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+% 表の開始と終了をまとめた環境を定義
+\newenvironment{vocabtable}{%
+  \footnotesize
+  \begin{longtable}{@{} R{22mm} R{38mm} R{22mm} R{22mm} R{39mm} @{}}
+    \toprule
+    Word / IPA & Meaning & Synonyms & Antonyms & Example \\
+    \midrule
+    \endfirsthead
+    \toprule
+    Word / IPA & Meaning & Synonyms & Antonyms & Example \\
+    \midrule
+    \endhead
+    \bottomrule
+    \endfoot
+}{%
+  \end{longtable}
+}
+
+\begin{document}
+
+% 外部ファイル（01.tex）を読み込む
+\input{01.tex}
+
+\end{document}
