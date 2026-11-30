@@ -6,6 +6,7 @@
 - [Presentation Phrase](https://hiroki-ando1998.github.io/English/Scientific%20Communication/Presentation/00_Main.pdf)
 
 ### Vocabulary
+- [Basic Verb](https://hiroki-ando1998.github.io/English/Vocabulary/Verb_Basic/00_Main.pdf)
 - [Economy](https://hiroki-ando1998.github.io/English/Vocabulary/Economy/00_Main.pdf)
 - [Politic](https://hiroki-ando1998.github.io/English/Vocabulary/Politics/00_Main.pdf)
 
