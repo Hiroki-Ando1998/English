@@ -1,0 +1,67 @@
+\documentclass[10pt]{article}
+% ヘッダー用に top 余白を 12mm、headsep（ヘッダーと本文の間隔）を 3mm に設定
+\usepackage[paperwidth=182mm, paperheight=128mm, top=12mm, headsep=3mm, left=8mm, right=8mm, bottom=12mm, footskip=6mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{tipa}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{xcolor}
+
+% ヘッダー・フッターの設定
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\bfseries\color{black!80} Verb Basic} % 左上にカテゴリタイトルを表示
+\renewcommand{\headrulewidth}{0pt} % ヘッダー下の横線は消す（線を入れたい場合は 0.4pt に変更）
+\fancyfoot[R]{\scriptsize\color{black!70} \thepage\ / \pageref{LastPage}}
+
+\renewcommand{\arraystretch}{1.25}
+\setlength{\tabcolsep}{4pt}
+
+\newcommand{\wordipa}[2]{\textbf{#1}\newline{\scriptsize\normalfont\textipa{#2}}}
+\newcolumntype{R}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+% 表の開始と終了をまとめた環境を定義
+\newenvironment{vocabtable}{%
+  \footnotesize
+  \begin{longtable}{@{} R{22mm} R{38mm} R{22mm} R{22mm} R{39mm} @{}}
+    \toprule
+    Word & Meaning & Synonyms & Antonyms & Example \\
+    \midrule
+    \endfirsthead
+    \toprule
+    Word & Meaning & Synonyms & Antonyms & Example \\
+    \midrule
+    \endhead
+    \bottomrule
+    \endfoot
+}{%
+  \end{longtable}
+}
+
+\begin{document}
+
+% 外部ファイル（01.tex）を読み込む
+\begin{vocabtable}
+\input{break.tex}
+\input{bring.tex}
+\input{come.tex}
+\input{drop.tex}
+\input{get.tex}
+\input{go.tex}
+\input{keep.tex}
+\input{look.tex}
+\input{make.tex}
+\input{put.tex}
+\input{run.tex}
+\input{take.tex}
+\input{turn.tex}
+\end{vocabtable}
+\newpage
+\begin{vocabtable}
+\input{others.tex}
+\end{vocabtable}
+
+\end{document}
