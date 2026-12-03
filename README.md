@@ -10,7 +10,7 @@
 - [Basic Adverb](https://hiroki-ando1998.github.io/English/Vocabulary/Adverb_Basic/00_Main.pdf)
 - [Politic](https://hiroki-ando1998.github.io/English/Vocabulary/Politics/00_Main.pdf)
 - [Economy](https://hiroki-ando1998.github.io/English/Vocabulary/Economy/00_Main.pdf)
-- [Podcast: Goldman Sachs](https://hiroki-ando1998.github.io//English/blob/main/Vocabulary/PodCast_Goldman/00_Main.pdf)
+- [Podcast: Goldman Sachs](https://hiroki-ando1998.github.io/English/Vocabulary/PodCast_Goldman/00_Main.pdf)
 
 ### Grammer
 
