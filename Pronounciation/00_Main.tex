@@ -1,0 +1,134 @@
+\documentclass[11pt]{article}
+
+% --- Package loading and page layout settings ---
+% --- Package loading and page layout settings ---
+\usepackage{amsmath, amssymb}
+\usepackage[dvipdfmx]{graphicx} % dvipdfmx を保持
+\usepackage{lipsum}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{indentfirst}
+\usepackage[labelfont=bf]{caption}
+\usepackage[normalem]{ulem}
+\usepackage{tcolorbox}
+\usepackage{tipa}
+\usepackage{array}
+\usepackage{longtable}
+\newcolumntype{R}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+
+% --- フォント設定（dvipdfmx と互換性の高い Times パッケージ） ---
+\usepackage{mathptmx} % 本文・数式を Times New Roman 風に
+\usepackage{helvet}   % サンセリフ体
+
+% --- 見出しデザイン ---
+\usepackage{titlesec}
+\titleformat{\section}{\normalfont\Large\bfseries\sffamily}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalfont\large\bfseries\sffamily}{\thesubsection}{1em}{}
+\titleformat{\subsubsection}{\normalfont\normalsize\bfseries\sffamily}{\thesubsubsection}{1em}{}
+
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage[dvipdfmx, hidelinks]{hyperref}
+\usepackage{pxjahyper}
+\usepackage{xurl}
+
+\newtheorem{theorem}{Theorem}
+% ----------------------------------------------------Reference
+%\usepackage[backend=biber, 
+%style=nature, 
+%natbib = true, 
+%date=year %Pick up "year" for Nature format
+%]{biblatex}
+%\let\citep\autocite % natbibの \citep を強制的に右上上付き（\autocite）として機能させる設定
+
+%\DeclareSourcemap{
+ % \maps[datatype=bibtex]{
+  %  \map{
+   %   \step[fieldset=language, null] % 1. "en." の原因である language フィールドを完全に抹消
+    %  \step[fieldset=issue, null] % 2 issue フィールドを完全に抹消
+   % }
+  %}
+%} 
+
+%\addbibresource{20260522_ReferenceList.bib} %Reference list (BibLaTex file)
+% -------------------------------------------------Reference
+
+
+\linespread{1.10}
+\begin{document}
+\setlength{\parindent}{3em}
+
+% ---------- 1ページ目のヘッダー（手動配置）---
+{\setlength{\parindent}{0pt}
+
+\begin{center}
+{\sffamily\LARGE\bfseries
+Infectious Disease Modeling}
+\end{center}
+
+\vspace{0.5cm}
+\begin{flushright}
+{\Large \textbf{Hiroki Ando}}
+\end{flushright}
+
+\vspace{1.0cm}
+
+
+
+
+
+% ================================================== Reference
+\vspace{0.5cm}
+\tableofcontents
+
+\vspace{0.1cm}
+
+\noindent
+}
+\thispagestyle{empty} %remove page number
+
+% =============================================================================
+\begin{enumerate}
+  \item Speak in big voice and clearly
+  \item Keep in mind where the sound is coming from the mouth
+  \item Keep in mind the shape of mouth and position of the tongue and lips
+  \item Pronoucing the sound for a lont time is not important
+\end{enumerate}
+
+\newenvironment{voweltable}{%
+  \footnotesize
+  \begin{longtable}{@{} R{18mm} R{36mm} R{52mm} R{36mm} @{}}
+    \toprule
+    IPA & Tongue Position & Pronunciation Tips & Examples \\
+    \midrule
+    \endfirsthead
+    \toprule
+    IPA & Tongue Position & Pronunciation Tips & Examples \\
+    \midrule
+    \endhead
+    \bottomrule
+    \endfoot
+}{%
+  \end{longtable}
+}
+
+\newpage
+% ここからページ番号を開始
+\setcounter{page}{1}
+
+\section*{Vowel Reference Table for English Pronunciation}
+\input{01.tex}
+
+\newpage
+\section{I'm sorry. How's that?}
+\input{02.tex}
+\newpage
+
+
+% ================================================================================
+% ==================================================
+\newpage
+%\printbibliography
+
+
+\end{document}
