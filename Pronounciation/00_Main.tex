@@ -14,6 +14,7 @@
 \usepackage{array}
 \usepackage{longtable}
 \newcolumntype{R}[1]{>{\raggedright\arraybackslash}p{#1}}
+\usepackage{xltabular}
 
 
 % --- フォント設定（dvipdfmx と互換性の高い Times パッケージ） ---
@@ -63,7 +64,7 @@
 
 \begin{center}
 {\sffamily\LARGE\bfseries
-Infectious Disease Modeling}
+English Pronunciation}
 \end{center}
 
 \vspace{0.5cm}
@@ -97,7 +98,12 @@ Infectious Disease Modeling}
 
 \newenvironment{voweltable}{%
   \footnotesize
-  \begin{longtable}{@{} R{18mm} R{36mm} R{52mm} R{36mm} @{}}
+  \xltabular{\textwidth}{@{}
+    R{14mm}
+    R{36mm}
+    >{\raggedright\arraybackslash}X
+    R{34mm}
+  @{}}
     \toprule
     IPA & Tongue Position & Pronunciation Tips & Examples \\
     \midrule
@@ -109,8 +115,9 @@ Infectious Disease Modeling}
     \bottomrule
     \endfoot
 }{%
-  \end{longtable}
+  \endxltabular
 }
+
 
 \newpage
 % ここからページ番号を開始
