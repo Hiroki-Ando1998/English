@@ -1,0 +1,72 @@
+\documentclass[10pt]{article}
+% 1. 最初は1ページ目用（縦長：幅128mm × 高さ182mm）に設定
+\usepackage[paperwidth=128mm, paperheight=182mm, top=12mm, headsep=3mm, left=8mm, right=8mm, bottom=12mm, footskip=6mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{tipa}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{xcolor}
+
+% ヘッダー・フッターの設定
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\bfseries\color{black!80} Phrases}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[R]{\scriptsize\color{black!70} \thepage\ / \pageref{LastPage}}
+
+\renewcommand{\arraystretch}{1.25}
+\setlength{\tabcolsep}{4pt}
+
+\newcommand{\wordipa}[2]{\textbf{#1}\newline{\scriptsize\normalfont\textipa{#2}}}
+\newcommand{\phrase}[1]{\textbf{#1}}
+
+\newcolumntype{R}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\newenvironment{phrasetable}{%
+  \footnotesize
+  \longtable{@{} R{38mm} R{60mm} R{62mm} @{}}
+    \toprule
+    Phrase & Meaning & Example \\
+    \midrule
+    \endfirsthead
+    \toprule
+    Phrase & Meaning & Example \\
+    \midrule
+    \endhead
+    \bottomrule
+    \endfoot
+}{%
+  \endlongtable
+}
+
+\begin{document}
+
+% --- 1ページ目（縦長・目次） ---
+\special{papersize=128mm,182mm}
+\tableofcontents
+\newpage
+
+% --- 2ページ目以降（横長に切り替え） ---
+\special{papersize=182mm,128mm}
+\newgeometry{
+  top=12mm,
+  left=8mm,
+  headsep=3mm,
+  footskip=6mm,
+  textwidth=166mm,
+  textheight=104mm
+}
+\setlength{\linewidth}{\textwidth}
+\setlength{\hsize}{\textwidth}
+\setlength{\headwidth}{\textwidth}
+
+\section{Guidelines for Usage}
+\input{Confusing_sentences.tex}
+\newpage
+
+\end{document}
+
+
